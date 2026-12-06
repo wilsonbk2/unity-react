@@ -320,6 +320,16 @@
         "evolution": "xmb-classic"
       },
       "overrides": {
+        "home": {
+          "colorR": 0,
+          "colorG": 0,
+          "colorB": 0
+        },
+        "chaos": {
+          "colorR": 0,
+          "colorG": 0,
+          "colorB": 0
+        },
         "database": {
           "colorR": 34,
           "colorG": 88,
