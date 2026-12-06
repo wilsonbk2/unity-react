@@ -1,0 +1,10 @@
+.button-particles{--network-amount:0;overflow:visible;isolation:isolate;pointer-events:none}
+.editorial-cta-light.button-particles i:nth-child(1){opacity:calc(1 - var(--network-amount))}
+.editorial-cta-light.button-particles i:nth-child(2){opacity:calc(.6 * (1 - var(--network-amount)))}
+.editorial-cta-light.button-particles i:nth-child(3){opacity:calc(.85 * (1 - var(--network-amount)))}
+.button-particles svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:32.4px;height:32.4px;overflow:hidden;color:var(--theme-accent,#a78bfa)}
+.button-particles line{stroke:currentColor;stroke-width:.36;opacity:0}
+.button-particles circle{fill:currentColor;opacity:0}
+
+/* Scale the dots about their existing centers without affecting button layout. */
+.editorial-cta-light.button-particles i{transform:scale(1.45);transform-origin:center}

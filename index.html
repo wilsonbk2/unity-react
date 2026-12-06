@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-unity-boot="loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VDOT Unity — Enterprise System</title>
+    <style>
+      html,body{margin:0;background:#08080e;color:#eeeef5;font-family:Inter,system-ui,sans-serif}
+      html:not([data-unity-boot="entered"]){overflow:hidden;scroll-behavior:auto}
+      html:not([data-unity-boot="entered"]) #root{visibility:hidden}
+      html[data-boot-native]:not([data-unity-boot="entered"]) .unity-webgl-scene{visibility:visible!important;z-index:5!important}
+      #unity-boot{position:fixed;inset:0;z-index:10000;background:#08080e;display:grid;place-items:center;isolation:isolate}
+      html[data-boot-native] #unity-boot{background:transparent}
+      #unity-boot[hidden],#unity-boot [hidden]{display:none!important}
+      .boot-center{text-align:center;width:min(85vw,370px);transform:translateY(-5vh)}
+      .boot-brand{position:relative;width:clamp(180px,24vw,260px);aspect-ratio:455/239;overflow:hidden;margin:auto;opacity:var(--boot-logo-opacity,1)}
+      .boot-brand img{position:absolute;width:109.89%;height:209.205%;left:-6.813%;top:-63.598%;object-fit:fill}
+      .boot-controls{position:absolute;left:50%;top:calc(50% + 155px);transform:translateX(-50%);width:min(80vw,320px);text-align:center;opacity:var(--boot-ui-opacity,1)}
+      #boot-progress{height:6px;border:1px solid var(--theme-accent,#a78bfa);padding:2px;box-sizing:content-box}
+      #boot-progress::before{content:'';display:block;height:100%;width:calc(var(--boot-complete,0)*100%);background:var(--theme-highlight,#eee7ff);box-shadow:0 0 12px var(--theme-accent,#a78bfa);transition:width .2s ease}
+      #boot-status{font-size:11px;letter-spacing:.08em;line-height:1.7;min-height:2em;color:#cbc7d8}
+      #unity-boot button{color:var(--theme-highlight,#eee7ff);background:#111019bd;border:1px solid var(--theme-accent,#a78bfa);padding:12px 28px;cursor:pointer;letter-spacing:.15em;font:inherit;font-size:12px}
+      #unity-boot button:hover{background:#292136}#unity-boot button:focus-visible{outline:2px solid white;outline-offset:5px}
+      #unity-boot #boot-enter{position:relative;isolation:isolate;overflow:hidden;min-width:174px;min-height:48px;padding:14px 30px;border-radius:4px;font-size:11px;font-weight:450;letter-spacing:.21em;background:linear-gradient(155deg,#ffffff0b,#ffffff02 45%,#0000001f);border:1px solid color-mix(in srgb,var(--theme-accent,#a78bfa) 40%,transparent);box-shadow:inset 0 1px 0 #ffffff12,inset 0 -1px 0 #00000070,0 5px 22px #00000035,0 0 16px color-mix(in srgb,var(--theme-accent,#a78bfa) 8%,transparent);transition:border-color .4s ease,box-shadow .4s ease,background .4s ease,transform .18s ease;color:var(--theme-highlight,#f1ebff)}
+      #boot-enter::before{content:'';position:absolute;inset:-20% -40%;pointer-events:none;background:linear-gradient(110deg,transparent 36%,#ffffff14 50%,transparent 64%);transform:translateX(-90%);transition:transform .95s cubic-bezier(.2,.65,.3,1);z-index:-1}
+      #unity-boot #boot-enter:hover{border-color:color-mix(in srgb,var(--theme-highlight,#f1ebff) 64%,transparent);box-shadow:inset 0 1px 0 #ffffff1c,0 5px 24px #00000040,0 0 22px color-mix(in srgb,var(--theme-accent,#a78bfa) 17%,transparent)}
+      #boot-enter:hover::before,#boot-enter:focus-visible::before{transform:translateX(90%)}
+      #unity-boot #boot-enter:active{transform:translateY(1px);box-shadow:inset 0 2px 5px #00000050}
+      #unity-boot #boot-enter:disabled{cursor:default;opacity:.45}
+      #boot-enter:not([hidden]){animation:boot-ready .6s ease backwards}@keyframes boot-ready{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+      #boot-retry,#boot-fallback{margin:8px;padding:10px!important;letter-spacing:.02em!important}
+      .boot-brand::after{content:"";position:absolute;width:109.89%;height:209.205%;left:-6.813%;top:-63.598%;background:linear-gradient(130deg,var(--theme-highlight,#f1ebff),var(--theme-accent,#a78bfa) 55%,var(--theme-secondary,#c0a3ee));mask-image:var(--boot-logo-url);mask-size:100% 100%;mask-repeat:no-repeat;opacity:var(--boot-tinted,0)}
+      #boot-quality{position:absolute;bottom:5vh;left:50%;transform:translateX(-50%);max-width:440px;width:80vw;text-align:center;font-size:11px;line-height:1.6;color:#9994a8;opacity:var(--boot-ui-opacity,1)}
+      html[data-unity-boot="entering"] #root,html[data-unity-boot="restoring"] #root{visibility:visible}
+      html:not([data-unity-boot="entered"]) .story-world>*:not(.unity-webgl-scene){visibility:hidden}
+      html[data-unity-boot="entering"][data-boot-brand] .unity-opening-hero{visibility:visible}
+      html[data-unity-boot="entering"] .constellation-navigation,html[data-unity-boot="entering"] .journey-utilities,html[data-unity-boot="entering"] .unity-apex-energy{visibility:hidden}
+      html[data-unity-boot="entering"][data-boot-waves] .xmb-foundation-layer{visibility:visible}
+      html[data-unity-boot="entering"][data-boot-waves] .unity-apex-energy{visibility:visible;opacity:var(--boot-apex-opacity,0)!important}
+      html[data-unity-boot="entering"] .scene-gradient-background{visibility:visible;opacity:var(--boot-background-opacity,0)}
+      html[data-unity-boot="restoring"] .unity-webgl-scene{z-index:0!important}
+      html[data-unity-boot="restoring"] .story-world>*:not(.unity-webgl-scene):not(.unity-opening-hero):not(.unity-apex-energy){visibility:visible;filter:opacity(var(--boot-restored-opacity,0))}
+      html[data-unity-boot="restoring"] .unity-opening-hero,html[data-unity-boot="restoring"] .unity-apex-energy{visibility:hidden!important}
+      html[data-unity-boot="entered"] .unity-webgl-scene{z-index:0!important}
+      html[data-unity-graphics="fallback"] canvas,html[data-unity-graphics="fallback"] .unity-apex-energy,html[data-unity-graphics="fallback"] .chaos-supernova{display:none!important}
+      html[data-unity-graphics="fallback"] body::after{content:'Reduced graphics · reload to retry 3D';position:fixed;bottom:10px;left:50%;transform:translateX(-50%);font-size:11px;color:#aaa;z-index:500}
+      @media(prefers-reduced-motion:reduce){#boot-progress::before{transition:none}#boot-enter:not([hidden]){animation:none}#unity-boot #boot-enter,#boot-enter::before{transition:none}#boot-enter::before{display:none}}
+      @media(max-height:540px){.boot-center{transform:translateY(-12vh)}.boot-controls{top:calc(50% + 75px)}#boot-quality{bottom:10px}}
+    </style>
+  </head>
+  <body>
+    <div id="unity-boot" data-no-particle-burst role="dialog" aria-modal="true" aria-label="Welcome to Unity">
+      <div class="boot-center"><div class="boot-brand"><img id="boot-logo" src="/src/assets/unity-enterprise-system.png" alt="VDOT Unity" fetchpriority="high" /></div></div>
+      <div class="boot-controls">
+        <div id="boot-loading"><div id="boot-progress" role="progressbar" aria-label="Startup readiness checks" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"></div></div>
+        <p id="boot-status" role="status" aria-live="polite">Preparing Unity</p>
+        <button id="boot-enter" type="button" hidden disabled>Enter Here</button>
+        <button id="boot-retry" type="button" hidden>Retry</button><button id="boot-fallback" type="button" hidden>Continue without 3D</button>
+      </div>
+      <p id="boot-quality">Restoring graphics preference</p>
+    </div>
+    <div id="root" inert></div>
+    <noscript><style>#unity-boot{display:none}body{padding:3rem}</style>Unity requires JavaScript for its interactive experience. Please enable JavaScript and reload.</noscript>
+    <script>
+      // Available before the module graph: network/bundle failures keep a retry UI.
+      window.__unityBootShowError=function(message){
+        if(document.documentElement.dataset.unityBoot==='entered')return;
+        if(window.__unityBootFail){window.__unityBootFail(message);return;}
+        document.documentElement.dataset.unityBoot='error';
+        document.getElementById('boot-status').textContent=message;
+        document.getElementById('boot-enter').hidden=true;
+        var retry=document.getElementById('boot-retry');retry.hidden=false;retry.onclick=function(){location.reload()};
+      };
+      window.__unityBootDeadline=setTimeout(function(){window.__unityBootShowError('Startup is taking longer than expected. Check your connection and retry.');},45000);
+      window.addEventListener('error',function(e){if((e.target&&e.target.tagName==='SCRIPT')||e.error)window.__unityBootShowError('Unity could not start. Please retry.');},true);
+      window.addEventListener('unhandledrejection',function(){window.__unityBootShowError('Unity could not finish starting. Please retry.');});
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

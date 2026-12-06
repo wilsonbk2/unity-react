@@ -1,0 +1,230 @@
+/* The artwork surface clips entering content. Only the existing detail
+   region may scroll; focusing a node must not scroll the surface itself. */
+.eco-panel[data-platform="python"] .eco-surface{overflow:clip}
+/* Follow Dataverse's section rhythm when there's room below the header. */
+#eco-detail-python{--python-spacing:0px}
+@media(min-width:1321px) and (min-height:861px){
+ #eco-detail-python{--python-spacing:clamp(0px,calc(100dvh - 875px),22px)}
+ #eco-detail-python>p{max-inline-size:63ch}
+}
+#eco-detail-python{padding-bottom:4px}
+#eco-detail-python h3{margin:calc(4px + var(--python-spacing)*.045) 0 calc(7px + var(--python-spacing)*.16)}
+#eco-detail-python>p{margin:0;line-height:1.4}
+#eco-detail-python>ul{margin:calc(5px + var(--python-spacing)*.14) 0}
+#eco-detail-python>ul>li{margin:calc(1px + var(--python-spacing)*.03) 0;line-height:1.36}
+
+@property --eco-python-art-limit{syntax:"<length>";inherits:false;initial-value:1200px}
+.eco-panel[data-platform="python"] .eco-art{
+ --eco-box-width:min(calc(100cqw * var(--eco-art-width-factor)),var(--eco-python-art-limit));
+ transition-property:--eco-art-width-factor,--eco-art-height-factor,--eco-art-align-x,--eco-art-align-y,
+                     opacity,transform,--eco-python-art-limit;
+ transition-duration:var(--eco-duration),var(--eco-duration),var(--eco-duration),var(--eco-duration),
+                     var(--eco-duration),240ms,var(--eco-duration);
+}
+.eco-panel[data-platform="python"].is-expanded .eco-art{--eco-python-art-limit:41cqw}
+
+.eco-python{
+ --eco-enter:430ms;
+ --python-blue:#82cfff;
+ --python-gold:#f0ce83;
+ --python-gap:19px;
+ /* The right-aligned illustration is at most 41% of the panel width and
+    also limited by its portrait ratio. Reserve its real width plus space
+    around the diagram, including at the desktop short-height breakpoints. */
+ inline-size:min(470px,100%,calc(var(--eco-detail-width) - min(var(--eco-detail-width)*.41,100cqh*2/3) - var(--python-art-clearance,36px)));
+ margin:calc(6px + var(--python-spacing)*.22) 0 0;
+}
+.eco-python figcaption{
+ color:var(--python-blue);
+ font-size:11px;font-weight:650;letter-spacing:.055em;line-height:1.25;
+ margin:0 0 calc(5px + var(--python-spacing)*.06);
+}
+.eco-python .eco-python-stages{
+ display:grid;grid-template-columns:.86fr 1.18fr 1.12fr;gap:var(--python-gap);
+ list-style:none;margin:0;padding:0;
+}
+.eco-python-stage{
+ position:relative;min-width:0;padding:calc(5px + var(--python-spacing)*.04) 7px;
+ border:1px solid #79cdf34f;border-radius:5px;
+ background:linear-gradient(150deg,#11243a,#0d1520);
+ color:#eaf3ff;
+}
+.eco-python-stage:nth-child(2){
+ border-color:#edcb8177;background:linear-gradient(150deg,#192c42,#1c1b1a);
+}
+.eco-python-stage::after{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ box-shadow:inset 0 0 12px #e9bf6270,0 0 7px #edcb8152;opacity:0;
+ transition:opacity 160ms ease;
+}
+.eco-python-stage-title{display:flex;align-items:center;gap:5px;margin-bottom:2px;line-height:1.13}
+.eco-python-stage-title strong,.eco-python-examples strong{font-size:11px;font-weight:650}
+.eco-python-stage-title svg,.eco-python-stage-title img,.eco-python-examples svg{
+ flex:0 0 13px;width:13px;height:13px;color:var(--python-blue);
+}
+.eco-python-stage>span,.eco-python-examples span{font-size:10.5px;line-height:1.18;color:#c6d3e5}
+.eco-python-stage>span{display:block}
+.eco-python-link{
+ position:absolute;left:calc(100% + 1px);top:50%;transform:translateY(-50%);
+ width:var(--python-gap);height:10px;pointer-events:none;
+ stroke-linecap:round;stroke-linejoin:round;
+}
+.eco-python-link svg{width:100%;height:100%;display:block}
+.eco-python-track{stroke:var(--python-blue);stroke-width:1.25;opacity:.58;transition:opacity 160ms ease}
+.eco-python-stage:nth-child(2) .eco-python-track{stroke:var(--python-gold)}
+.eco-python-pulse{
+ position:absolute;left:1px;top:50%;margin-top:-1px;width:3px;height:2px;border-radius:2px;
+ background:#dbf3ff;opacity:0;
+}
+.eco-python-stage:nth-child(2) .eco-python-pulse{background:#fff0b8}
+.eco-python-stage:is(:hover,:focus-visible)::after{opacity:.7}
+.eco-python-stage:is(:hover,:focus-visible) .eco-python-stage-title svg,.eco-python-stage:is(:hover,:focus-visible) strong{color:var(--python-gold)}
+.eco-python-stage:is(:hover,:focus-visible) .eco-python-track,
+.eco-python-stage:has(+ .eco-python-stage:is(:hover,:focus-visible)) .eco-python-track{opacity:1}
+.eco-python-stage:focus-visible,.eco-python .eco-python-examples>li:focus-visible{outline:1px solid var(--python-gold);outline-offset:1px}
+.eco-python .eco-python-examples{
+ display:grid;gap:calc(2px + var(--python-spacing)*.04);
+ list-style:none;padding:0;margin:calc(5px + var(--python-spacing)*.10) 0 0;
+}
+.eco-python .eco-python-examples>li{
+ margin:0;padding:1px;display:flex;gap:4px;width:auto;
+ border-radius:4px;color:#edf3fd;
+ font-size:11px;line-height:1.14;
+ transition:background-color 160ms ease,color 160ms ease;
+}
+.eco-python .eco-python-examples>li::before{content:none}
+.eco-python-examples strong{white-space:normal}
+.eco-python .eco-python-examples>li:is(:hover,:focus-visible){
+ background:#82cfff13;color:var(--python-gold);
+}
+.eco-detail .eco-python p{font-size:11px;line-height:1.25;color:#cbd6e7;margin:calc(4px + var(--python-spacing)*.085) 0 0}
+
+@media(prefers-reduced-motion:no-preference){
+ .eco-python[data-active="true"] .eco-python-pulse{
+  animation:eco-python-travel 3.4s ease-out 680ms 2;
+ }
+ .eco-python[data-active="true"] .eco-python-stage:nth-child(2) .eco-python-pulse{animation-delay:1100ms}
+ .eco-python[data-active="true"] .eco-python-stage:nth-child(2):not(:hover,:focus-visible)::after{
+  animation:eco-python-process 3.4s ease-out 680ms 2;
+ }
+ .eco-python[data-paused="true"] .eco-python-pulse,
+ .eco-python[data-paused="true"] .eco-python-stage::after{animation-play-state:paused!important}
+}
+@keyframes eco-python-travel{
+ 0%{opacity:0;transform:translateX(0)}
+ 3%{opacity:.96}
+ 10%{opacity:.9;transform:translateX(calc(var(--python-gap) - 4px))}
+ 14%,100%{opacity:0;transform:translateX(calc(var(--python-gap) - 3px))}
+}
+@keyframes eco-python-process{
+ 0%,8%,100%{opacity:0}
+ 14%{opacity:.83}
+ 25%{opacity:0}
+}
+@media(min-width:761px) and (max-height:800px){
+ .eco-python{--python-gap:18px}
+ .eco-python .eco-python-examples>li{padding-block:1px}
+}
+@media(max-width:1320px){
+ .eco-panel[data-platform="python"].is-expanded .eco-art{--eco-art-align-y:.065;--eco-python-art-limit:112px}
+ .eco-python{inline-size:min(470px,100%)}
+}
+@media(min-width:761px) and (max-width:1050px){
+ .eco-python{--python-gap:14px}
+ .eco-python-stage{padding-inline:4px}
+ .eco-python-stage-title{gap:4px}
+}
+@media(max-width:760px){
+ .eco-panel[data-platform="python"].is-expanded .eco-art{--eco-python-art-limit:120px}
+ .eco-python{--python-gap:12px}
+ .eco-python-stage{padding-inline:4px}
+ .eco-python .eco-python-examples>li{padding:2px 0}
+}
+@media (min-width:761px) and (max-width:1050px) and (max-height:800px){
+ #eco-detail-python{padding-inline:14px}
+ .eco-python-stage-title strong{font-size:10.5px}
+}
+@media(max-width:480px){
+ #eco-detail-python{padding-bottom:0}
+ #eco-detail-python h3{font-size:21px;line-height:1.12;margin:2px 0 5px}
+ .eco-python-stage{padding-block:3px}
+ .eco-python{margin-top:3px}
+ .eco-detail .eco-python p{margin-top:2px}
+}
+@media (min-width:761px) and (max-height:875px), (min-width:761px) and (max-width:1050px), (min-width:1321px) and (max-width:1410px) and (max-height:925px){
+ #eco-detail-python{--python-spacing:0px;padding-bottom:2px}
+ #eco-detail-python h3{margin:2px 0 5px;font-size:22px}
+ #eco-detail-python>p,#eco-detail-python>ul>li{font-size:12px;line-height:1.2}
+ #eco-detail-python>ul{margin:4px 0}
+ #eco-detail-python>ul>li{margin:1px 0}
+ .eco-python{margin-top:5px}
+ .eco-python figcaption{margin-bottom:3px}
+ .eco-python-stage{padding-block:2px}
+ .eco-python .eco-python-examples{gap:1px;margin-top:4px}
+ .eco-detail .eco-python p{margin-top:3px}
+}
+@media(min-width:1321px) and (max-width:1410px) and (max-height:925px){
+ #eco-detail-python{padding-inline:18px;--python-art-clearance:28px}
+}
+@media(min-width:1321px) and (max-width:1410px) and (min-height:801px) and (max-height:835px){
+ #eco-detail-python{--eco-detail-top:88px}
+ #eco-detail-python h3{margin-block:0 4px}
+ #eco-detail-python>ul{margin-block:2px}
+ #eco-detail-python>ul>li{margin:0}
+ .eco-python{margin-top:4px;--python-gap:10px}
+ .eco-python .eco-python-examples>li{padding-block:0}
+}
+@media (min-width:761px) and (max-width:1050px), (min-width:1321px) and (max-width:1410px), (max-width:480px){
+ .eco-python-stage-title{font-size:10.5px;line-height:1.14;gap:3px}
+ .eco-python-stage-title :is(svg,img){flex-basis:11px;width:11px;height:11px}
+ .eco-python-stage>span{overflow-wrap:anywhere}
+ .eco-python-stage>span br{display:none}
+}
+@media (min-width:921px) and (max-width:1050px) and (max-height:720px), (min-width:1321px) and (max-height:720px){
+ #eco-detail-python h3{margin-block:1px 4px}
+ #eco-detail-python>ul{margin-block:2px}
+ #eco-detail-python>ul>li{margin:0}
+ .eco-python{margin-top:4px;--python-gap:12px}
+ .eco-python .eco-python-examples>li{padding-block:0}
+}
+@media (min-width:761px) and (max-width:920px){
+ #eco-detail-python{padding-inline:12px}
+ #eco-detail-python h3{font-size:19px;margin:0 0 4px}
+ #eco-detail-python>ul{margin:2px 0}
+ #eco-detail-python>ul>li{margin:0}
+ .eco-python{margin-top:4px;--python-gap:10px}
+ .eco-python-stage{padding:2px 4px}
+ .eco-python .eco-python-examples>li{padding-block:0;line-height:1.13}
+ .eco-detail .eco-python p{line-height:1.16}
+}
+@media(max-width:480px){
+ #eco-detail-python>p,#eco-detail-python>ul>li{font-size:12px;line-height:1.24}
+ .eco-python .eco-python-examples>li{padding-block:1px}
+ .eco-python{--python-gap:8px}
+ .eco-python-stage-title strong{overflow-wrap:anywhere}
+ .eco-python .eco-python-stages{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr)}
+}
+@media(max-width:375px){
+ #eco-detail-python{padding-inline:10px}
+ #eco-detail-python>ul{margin-block:3px}
+ #eco-detail-python>ul>li{margin:0}
+ .eco-python-stage{padding-inline:3px}
+ .eco-python-stage-title{display:block}
+ .eco-python-stage-title :is(svg,img){margin-inline-end:3px;vertical-align:-1px}
+ .eco-python .eco-python-examples>li{padding-block:0}
+}
+@media(max-width:340px){
+ #eco-detail-python{padding-inline:7px}
+ #eco-detail-python h3{font-size:20px}
+ .eco-python figcaption{margin-bottom:3px}
+ .eco-python{--python-gap:6px}
+ .eco-python-stage{padding-inline:2px}
+}
+@media (min-width:1321px) and (max-height:690px){
+ #eco-detail-python>ul{display:flex;flex-wrap:wrap;column-gap:23px;row-gap:1px}
+ .eco-python .eco-python-examples{gap:0}
+ .eco-python .eco-python-examples>li{padding-block:0}
+}
+@media (min-width:1321px) and (max-width:1410px) and (min-height:691px) and (max-height:720px){
+ #eco-detail-python>ul{display:flex;flex-wrap:wrap;column-gap:23px;row-gap:1px}
+}

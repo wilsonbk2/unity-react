@@ -1,0 +1,167 @@
+.story-world .unity-webgl-scene > canvas,
+.story-world .chaos-supernova-layer {
+  scale: var(--chaos-lens-scale, none);
+  transform-origin: var(--chaos-lens-origin, 50% 50%);
+}
+.chaos-journey.chapter-presentation { inset: 0; max-width: none; pointer-events: none; }
+.chaos-journey__sky { position: absolute; inset: 0; pointer-events: none; }
+.chaos-marker {
+  --marker-light: color-mix(in srgb,var(--theme-accent,#ab99fa) 63%,#e9eaff);
+  position: absolute; left: var(--point-x); top: calc(var(--point-v) * 100vh);
+  width: 48px; height: 48px; translate: var(--chaos-lens-shift, none); transform: translate(-50%,-50%);
+  display: grid; place-items: center; padding: 0; background: none; border: 0; border-radius: 50%;
+  color: var(--marker-light); cursor: pointer; pointer-events: auto;
+  transition: opacity .32s ease;
+}
+.chaos-journey[data-chaos-journey="active"] .chaos-marker:not([aria-current]):not(:hover,:focus-visible) { opacity: .52; }
+.chaos-marker__halo {
+  position: absolute; inset: 4px; border: 1px solid transparent; border-radius: 50%;
+  transform: scale(.78); opacity: .3; pointer-events: none;
+  background: radial-gradient(circle,currentColor 0%,transparent 36%);
+  transition: opacity .4s, transform .5s, border-color .4s, box-shadow .4s;
+}
+.chaos-marker--galaxy .chaos-marker__halo { background: none; }
+.chaos-marker__drift { width: 30px; height: 30px; display: grid; place-items: center; pointer-events: none; animation: chaos-stellar-drift calc(var(--period) * 2) var(--phase) ease-in-out infinite; }
+.chaos-marker__spark { width: 100%; display: block; animation: chaos-stellar-light var(--period) var(--phase) ease-in-out infinite; }
+.chaos-marker:is(:hover,:focus-visible,[aria-current]) .chaos-marker__halo {
+  opacity: 1; transform: scale(1.10); border-color: color-mix(in srgb,currentColor 58%,transparent);
+  box-shadow: 0 0 13px color-mix(in srgb,currentColor 31%,transparent), inset 0 0 9px color-mix(in srgb,currentColor 21%,transparent);
+}
+.chaos-star__flare { display: none; }
+.chaos-marker--star[aria-current] .chaos-marker__halo,
+.chaos-marker--star[aria-current] .chaos-star__idle { display: none; }
+.chaos-marker--star[aria-current] .chaos-marker__drift { animation: none; }
+.chaos-marker--star[aria-current] .chaos-marker__spark {
+  width: 114px; max-width: none; margin: -42px;
+  opacity: .82; scale: .59;
+  animation: chaos-stellar-selected 6.6s cubic-bezier(.42,0,.34,1) infinite;
+}
+.chaos-marker--star[aria-current] .chaos-star__flare { display: inline; }
+.chaos-marker--galaxy[aria-current] .chaos-marker__halo { transform: scale(1.42); animation: chaos-galaxy-beacon 6.4s ease-in-out infinite; }
+@keyframes chaos-galaxy-beacon { 0%,100% { opacity:.74; } 43% { opacity:1; } 67% { opacity:.86; } }
+.chaos-marker__tip {
+  position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+  color: var(--theme-highlight,#f4efff); font: 500 11px/1.4 ui-monospace,monospace;
+  padding: 6px 8px; background: #090a13f2; border: 1px solid var(--theme-border,#a78bfa40);
+  border-radius: 3px; width: max-content; max-width: min(130px,24vw); text-align: center;
+  opacity: 0; transition: opacity .22s; pointer-events: none;
+}
+.chaos-marker:not([aria-current]):is(:hover,:focus-visible) .chaos-marker__tip { opacity: 1; }
+.chaos-marker:focus-visible, .chaos-journey-button:focus-visible { outline: 2px solid var(--theme-highlight,#f1ebff); outline-offset: 3px; }
+@keyframes chaos-stellar-drift {
+  0%,100% { transform: translate(-7px,4px); }
+  27% { transform: translate(3px,-8px); }
+  54% { transform: translate(9px,1px); }
+  79% { transform: translate(-1px,8px); }
+}
+@keyframes chaos-stellar-light { 0%,100% { opacity:.68; } 37% { opacity:.98; } 57% { opacity:.78; } 80% { opacity:.91; } }
+@keyframes chaos-stellar-selected {
+  0%,100% { opacity:.78; scale:.59; }
+  32% { opacity:.85; scale:.65; }
+  52% { opacity:1; scale:1; }
+  72% { opacity:.91; scale:.76; }
+}
+
+.chaos-journey-card {
+  --card-edge: var(--theme-accent,#ad9cf8);
+  --card-top: clamp(86px, calc(var(--point-v) * 100vh - 40px), max(86px, calc(100dvh - 325px)));
+  --lead: 58px;
+  position: absolute; top: var(--card-top); width: clamp(296px,29vw,416px);
+  max-height: calc(100dvh - var(--card-top) - 65px);
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 13px 19px 17px; box-sizing: border-box; pointer-events: auto;
+  border: 1px solid color-mix(in srgb,var(--card-edge) 33%,#171924);
+  border-top-color: color-mix(in srgb,var(--card-edge) 62%,#292738); border-radius: 6px;
+  background: linear-gradient(145deg,#11131f,#090a11 66%);
+  box-shadow: 0 20px 55px #0009, inset 0 1px #ffffff0d;
+  animation: chaos-card-arrive 760ms var(--chaos-arrival, 0ms) cubic-bezier(.17,.72,.24,1) both;
+}
+.chaos-journey-card--right { left: calc(var(--point-x) + var(--lead)); transform-origin: left 40px; --entry-x: -10px; }
+.chaos-journey-card--left { right: calc(100% - var(--point-x) + var(--lead)); transform-origin: right 40px; --entry-x: 10px; }
+.chaos-journey-card::before {
+  content: ""; position: absolute; width: calc(var(--lead) - 28px); height: 1px;
+  top: clamp(10px,calc(var(--point-v) * 100vh - var(--card-top)),calc(100% - 10px));
+  pointer-events: none; background: linear-gradient(90deg,transparent,var(--card-edge)); opacity: .61;
+}
+.chaos-journey-card--right::before { right: 100%; }
+.chaos-journey-card--left::before { left: 100%; transform: scaleX(-1); }
+.chaos-journey-card__header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.chaos-journey-card__eyebrow, .chaos-journey-progress {
+  font: 550 11px/1.35 ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--theme-accent,#ad9cf8);
+}
+.chaos-journey-card__eyebrow { margin: 0; animation: chaos-card-copy .54s calc(.09s + var(--chaos-arrival, 0ms)) both; }
+.chaos-journey-card__series { margin: 0; letter-spacing: .075em; }
+.chaos-journey-card__stop { margin: 3px 0 0; color: var(--theme-muted,#b9b5c6); }
+.chaos-journey-card__copy { min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 2px 2px 0; }
+.chaos-journey-card__copy h2 {
+  margin: 0 0 10px; padding: 1px; font-size: clamp(23px,2.13vw,33px); line-height: 1.12; font-weight: 480;
+  letter-spacing: -.033em; color: var(--theme-highlight,#f1ebff); animation: chaos-card-copy .58s calc(.13s + var(--chaos-arrival, 0ms)) both;
+}
+.chaos-journey-card__copy h2:focus { outline: none; }
+.chaos-journey-card__copy:focus-visible { outline: 1px solid var(--card-edge); outline-offset: 2px; }
+.chaos-journey-card__copy p {
+  margin: 0; font-size: 14px; line-height: 1.57; color: var(--theme-text,#e5e4ec);
+  animation: chaos-card-support .55s calc(.23s + var(--chaos-arrival, 0ms)) both;
+}
+.chaos-journey-card__study {
+  margin-top: 11px;
+  border-top: 1px solid #ffffff18;
+  background: radial-gradient(ellipse at 50% 58%,#ffffff09,transparent 76%);
+  animation: chaos-card-support .55s calc(.29s + var(--chaos-arrival, 0ms)) both;
+}
+.chaos-journey-card__study .scene-line-study { height: 70px; }
+.chaos-journey-card--departing .scene-line-study__signal { animation-play-state: paused; }
+.chaos-journey-card__footer { margin-top: 4px; animation: chaos-card-copy .46s calc(.29s + var(--chaos-arrival, 0ms)) both; }
+.chaos-journey-progress { display: flex; align-items: center; gap: 12px; margin: 0 0 11px; }
+.chaos-journey-progress__rail { display: flex; gap: 4px; flex: 1; }
+.chaos-journey-progress__rail i { height: 2px; flex: 1; background: #ffffff24; }
+.chaos-journey-progress__rail i[data-state="past"] { background: color-mix(in srgb,var(--card-edge) 55%,transparent); }
+.chaos-journey-progress__rail i[data-state="current"] { background: var(--card-edge); box-shadow: 0 0 8px var(--card-edge); }
+.chaos-journey-card__actions { display: flex; align-items: stretch; justify-content: space-between; gap: 8px; }
+.chaos-journey-button {
+  min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px;
+  border: 1px solid #ffffff30; border-radius: 3px; color: var(--theme-highlight,#f1ebff); background: #ffffff08;
+  cursor: pointer; font: inherit; font-size: 12px; font-weight: 550; line-height: 1.25;
+  transition: background .3s, border-color .3s, box-shadow .3s, translate .18s;
+}
+.chaos-journey-button span { color: var(--theme-accent,#ad9cf8); }
+.chaos-journey-button--primary { border-color: color-mix(in srgb,var(--card-edge) 60%,transparent); }
+.chaos-journey-button:not(:disabled):is(:hover,:focus-visible) {
+  border-color: var(--card-edge); background: color-mix(in srgb,var(--card-edge) 13%,#11121a);
+  box-shadow: inset 0 1px #ffffff15, 0 0 13px color-mix(in srgb,var(--card-edge) 16%,transparent);
+}
+.chaos-journey-button:not(:disabled):active { translate: 0 1px; }
+.chaos-journey-button:disabled { opacity: .39; cursor: default; }
+.chaos-journey-exit { width: 44px; flex: 0 0 44px; padding: 0; border-color: transparent; background: transparent; font-size: 23px; line-height: 1; }
+@keyframes chaos-card-arrive {
+  from { opacity: 0; transform: translate(var(--entry-x),4px) scale(.978); }
+  28% { opacity: .88; }
+  to { opacity: 1; transform: none; }
+}
+@keyframes chaos-card-copy { from { opacity: 0; translate: 0 5px; } to { opacity: 1; translate: none; } }
+@keyframes chaos-card-support { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 780px) and (orientation: portrait), (max-width: 540px) {
+  .chaos-journey-card { --entry-x: 0px; left: 14px; right: 14px; top: auto; bottom: max(68px,env(safe-area-inset-bottom));
+    width: min(432px,calc(100% - 28px)); max-height: min(52dvh,calc(100dvh - 120px)); margin-inline: auto;
+    transform-origin: 50% top; padding: 8px 14px 12px; gap: 5px; }
+  .chaos-journey-card::before { display: none; }
+  .chaos-journey-card__copy h2 { font-size: 23px; margin-bottom: 6px; }
+  .chaos-journey-card__copy p { font-size: 13px; }
+  .chaos-journey-card__study .scene-line-study { height: 53px; }
+  .chaos-journey-progress { margin-bottom: 8px; }
+}
+@media (max-height: 600px) and (orientation: landscape) and (min-width: 541px) {
+  .chaos-journey-card { --card-top: 76px; --lead: 32px; width: min(37vw,390px); max-height: calc(100dvh - 128px); padding: 6px 12px 9px; gap: 3px; }
+  .chaos-journey-card__copy h2 { font-size: 21px; margin-bottom: 5px; }
+  .chaos-journey-card__copy p { font-size: 13px; line-height: 1.45; }
+  .chaos-journey-card__study { margin-top: 6px; }
+  .chaos-journey-card__study .scene-line-study { height: 43px; }
+  .chaos-journey-progress { margin-bottom: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chaos-marker__drift, .chaos-marker__spark, .chaos-journey-card, .chaos-journey-card * { animation: none !important; transition: none !important; }
+}
+
+/* Same human-facing console label family as the inspection views. */
+.chaos-marker__tip{font-family:var(--unity-interface-font)}

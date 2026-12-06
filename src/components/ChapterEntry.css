@@ -1,0 +1,9 @@
+/* October 30 intro framing, with current D8.6 CTA treatment retained. */
+.current-entry-controls .editorial-action{align-items:center}.current-entry-controls .editorial-cta{font-size:15px;min-height:58px;padding:15px 27px;gap:20px}
+/* Equivalent to the historical centered fixed section, inside the existing
+   full-viewport Application state container. No second introduction is added. */
+.app-original-intro.editorial-center{left:calc(50% - min(265px,22.5vw));right:auto;top:auto;bottom:13vh;width:min(530px,45vw);transform:none}
+@media(max-width:900px){.app-original-intro.editorial-center{left:calc(50% - min(265px,34vw));width:min(530px,68vw);bottom:15vh}}
+@media(max-width:700px){.app-original-intro.editorial-center{left:24px;right:24px;top:auto;bottom:12vh;width:auto;text-align:left;max-width:none}.app-original-intro .editorial-headline{font-size:clamp(30px,7.7vw,44px)}.app-original-intro .editorial-description{font-size:14px;max-width:42ch}.app-original-intro .editorial-action{align-items:flex-start}.current-entry-controls .editorial-cta{font-size:12px;min-height:50px;padding:12px 16px}}
+@media(max-height:600px) and (min-width:701px){.app-original-intro.editorial-center{bottom:16vh}}
+@media(min-width:600px) and (max-width:700px) and (max-height:500px){.app-original-intro.editorial-center{bottom:22vh}.app-original-intro .editorial-headline{font-size:26px;margin-bottom:12px}.app-original-intro .editorial-description{font-size:12px;line-height:1.4}.app-original-intro .editorial-eyebrow{font-size:9px;margin-bottom:10px}.app-original-intro .editorial-cta-reveal{margin-top:12px}}

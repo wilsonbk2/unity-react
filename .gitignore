@@ -1,0 +1,47 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local architecture migration backups
+.unity_phase5_backups/
+.unity_delivery1_install.json
+
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# Additional build and cache directories
+build/
+.vite/
+coverage/
+
+# Windows system files
+Thumbs.db
+Desktop.ini
+
+# Local backup archives
+*.zip
+*.bak

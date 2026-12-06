@@ -1,0 +1,51 @@
+.galaxy-cinema {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  --galaxy-guide: color-mix(in srgb, var(--theme-accent,#9caeff) 53%, #9de7fb);
+}
+.galaxy-cinema__aperture { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+.galaxy-cinema__aperture::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(103deg,#050814f8 0%,#070a16f5 35%,#080d19b8 64%,#080d1900 88%);
+}
+.galaxy-cinema__approach {
+  position: absolute; left: var(--galaxy-x); top: var(--galaxy-y);
+  width: calc(clamp(106px,14vw,222px) * var(--galaxy-depth)); aspect-ratio: 1;
+  margin: 0; translate: -50% -50%; transform-origin: center;
+}
+.galaxy-cinema__inclination, .galaxy-cinema__rotor { position: absolute; inset: 0; }
+.galaxy-cinema__inclination { transform: rotate(.29rad) scaleY(.59); }
+.galaxy-cinema__rotor canvas { width: 100%; height: 100%; display: block; opacity: .88; }
+.galaxy-cinema__frame {
+  position: absolute; inset: 0; opacity: 0; border: 1px solid var(--galaxy-guide);
+  box-shadow: inset 0 0 18px #9de7fb18, 0 0 14px #9de7fb24;
+}
+.galaxy-cinema__scan {
+  position: absolute; opacity: 0;
+  background: linear-gradient(90deg,transparent,var(--galaxy-guide) 34%,var(--galaxy-guide) 64%,transparent);
+}
+.galaxy-cinema__scan--across { left: 0; right: 0; top: 21%; height: 1px; }
+.galaxy-cinema__scan--down {
+  top: 0; bottom: 0; left: 27%; width: 1px;
+  background: linear-gradient(180deg,transparent,var(--galaxy-guide) 29%,var(--galaxy-guide) 57%,transparent);
+}
+.chaos-marker--galaxy[aria-current] { left: var(--galaxy-x); top: var(--galaxy-y); }
+.chaos-journey-card.chaos-journey-card--galaxy { --lead: clamp(58px,18vw,282px); }
+.chaos-journey-card.chaos-journey-card--galaxy::before {
+  right: 100%; width: calc(var(--lead) - 35px);
+  background: linear-gradient(90deg,transparent,color-mix(in srgb,var(--card-edge) 45%,transparent));
+}
+.chaos-journey-card--departing {
+  pointer-events: none;
+  animation: galaxy-card-depart var(--galaxy-card-leave,180ms) ease-out both;
+}
+@keyframes galaxy-card-depart {
+  from { opacity: var(--galaxy-card-opacity,1); }
+  to { opacity: 0; }
+}
+@media (max-height: 600px) and (orientation: landscape) and (min-width: 541px) {
+  .chaos-journey-card.chaos-journey-card--galaxy { --lead: clamp(66px,16vw,150px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chaos-marker--galaxy { transition: none; }
+  .chaos-journey-card--departing { display: none; }
+}

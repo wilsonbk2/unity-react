@@ -1,0 +1,41 @@
+.unity-star-feature { position:absolute; inset:0; z-index:5; pointer-events:none; }
+.unity-info-star { position:absolute; left:var(--star-x); top:var(--star-y); width:48px; height:48px; padding:5px; border:1px solid transparent; border-radius:50%; background:transparent; color:#dce9f7; cursor:pointer; pointer-events:auto; animation:unity-star-float 18s ease-in-out infinite; animation-delay:var(--float-delay); }
+.unity-north-star { display:block; width:100%; height:100%; overflow:visible; opacity:.86; transition:opacity .2s ease; animation:unity-celestial-light var(--twinkle-time,8s) ease-in-out infinite; animation-delay:var(--float-delay); }
+.unity-info-star:first-child .unity-north-star { transform:scale(1.14); opacity:.92; }
+.unity-star-aura { fill:#a78bfa; opacity:.18; }
+.unity-star-rays { fill:#d9e8ff; opacity:.58; }
+.unity-star-diagonals { fill:#b7a5f2; opacity:.65; }
+.unity-info-star:is(:hover,:focus-visible,.is-selected) .unity-north-star { opacity:1; }
+.unity-star-label { position:absolute; left:calc(100% + 8px); top:50%; transform:translateY(-50%); width:max-content; max-width:170px; padding:5px 8px; border-radius:4px; background:#101923eb; color:#dce9f7; font:11px/1.45 sans-serif; letter-spacing:.03em; opacity:0; pointer-events:none; }
+.unity-info-star:is(:hover,:focus-visible) .unity-star-label { opacity:1; }
+.unity-info-star:focus-visible { outline:2px solid #c4b5fd; outline-offset:4px; }
+@keyframes unity-star-float { 0%,100% { transform:translate(-50%,-50%) translate(-2px,2px); } 50% { transform:translate(-50%,-50%) translate(3px,-4px); } }
+.unity-star-card { position:absolute; left:clamp(240px,16vw,340px); top:clamp(100px,40vh,540px); width:300px; max-width:calc(100% - 32px); max-height:calc(100dvh - 150px); overflow:auto; overscroll-behavior:contain; box-sizing:border-box; padding:26px; color:#d8e2f4; background:linear-gradient(140deg,#1c2334f7,#101821f7); border:1px solid #a78bfa45; border-top-color:#c4b5fd8c; border-radius:4px 18px 18px 18px; box-shadow:0 16px 40px #0005,inset 0 1px #d4f4ff12; pointer-events:auto; }
+.unity-star-card:not([hidden]) { animation:unity-card-reveal .25s ease-out both; }
+.unity-star-card h2 { margin:18px 0; color:#f0f4ff; font-size:25px; font-weight:500; line-height:1.2; letter-spacing:-.025em; }
+.unity-star-card h2:focus-visible { outline:1px solid #c4b5fd; outline-offset:6px; }
+.unity-star-card p { font-size:13px; line-height:1.7; }
+.unity-star-card .unity-star-eyebrow { margin:0 20px 0 0; font-size:9px; letter-spacing:.13em; color:#baa9f4; }
+.unity-star-card .unity-star-footnote { margin-bottom:0; padding-top:14px; border-top:1px solid #a78bfa29; font-size:11px; color:#a7afc1; }
+.unity-star-close { position:absolute; right:4px; top:4px; width:44px; height:44px; border:0; background:transparent; color:#dce2f7; font-size:24px; cursor:pointer; }
+.unity-star-close:focus-visible { outline:2px solid #c4b5fd; outline-offset:-4px; }
+@keyframes unity-card-reveal { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+@media (max-width:1199px), (max-height:640px) {
+  .unity-legacy-stars { position:fixed; bottom:74px; left:16px; right:16px; display:flex; flex-wrap:wrap; justify-content:center; gap:4px; max-width:480px; margin:auto; pointer-events:auto; }
+  .unity-info-star { position:relative; left:auto; top:auto; flex:0 0 44px; width:44px; height:44px; animation:none; transform:none; }
+  .unity-star-label { display:none; }
+  .unity-star-card { position:fixed; left:16px; top:auto; bottom:188px; width:min(340px,calc(100% - 32px)); max-height:calc(100dvh - 220px); padding:24px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .unity-info-star { animation:none; transform:translate(-50%,-50%); }
+  .unity-star-card:not([hidden]) { animation:none; }
+  .unity-north-star { transition:none; }
+}
+@media (prefers-reduced-motion:reduce) and (max-width:1199px), (prefers-reduced-motion:reduce) and (max-height:640px) { .unity-info-star { transform:none; } }
+
+@keyframes unity-celestial-light {
+  0%,100% { opacity:.80; } 31% { opacity:.91; } 48% { opacity:.84; } 73% { opacity:1; }
+}
+@media (prefers-reduced-motion:reduce) { .unity-north-star { animation:none; } }
+
+.unity-info-star:nth-child(5) .unity-star-label { left:auto; right:calc(100% + 8px); }

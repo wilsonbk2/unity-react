@@ -1,0 +1,50 @@
+:root,:root body { background:var(--theme-bg,#08080E); color:var(--theme-text,#EEEFF5); color-scheme:dark; }
+.journey-utilities { position:fixed; z-index:105; right:max(30px,env(safe-area-inset-right)); bottom:max(14px,env(safe-area-inset-bottom)); display:flex; align-items:center; gap:14px; color:var(--theme-text); }
+.journey-utilities .journey-audio { position:static; }
+.presentation-toggle { min-height:44px; padding:4px; display:flex; gap:7px; align-items:center; background:none; color:var(--theme-muted); font:400 12px ui-monospace,SFMono-Regular,Consolas,monospace; cursor:pointer; }
+.presentation-toggle svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1; }
+.presentation-toggle small { display:block; margin-top:4px; color:var(--theme-accent); font-size:9px; white-space:nowrap; }
+.presentation-toggle:is(:hover,[aria-expanded=true]) { color:var(--theme-highlight); }
+.presentation-popup { position:absolute; right:0; bottom:calc(100% + 12px); width:278px; max-width:calc(100vw - 36px); max-height:min(540px,65dvh); overflow-y:auto; overscroll-behavior:contain; padding:18px; background:var(--theme-surface); border:1px solid var(--theme-border); border-top-color:var(--theme-edge); border-radius:4px; box-shadow:0 12px 35px var(--theme-shadow); color:var(--theme-text); }
+.presentation-popup h2 { margin:0 0 12px; font-size:13px; font-weight:500; letter-spacing:.04em; }
+.presentation-option { position:relative; display:flex; min-height:44px; align-items:center; gap:10px; border-top:1px solid color-mix(in srgb,var(--theme-border) 55%,transparent); color:var(--theme-text); font:400 12px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace; cursor:pointer; }
+.presentation-option input { flex:0 0 auto; width:14px; height:14px; accent-color:var(--theme-accent); }
+.presentation-option:has(input:checked) { color:var(--theme-highlight); }
+.palette-preview { margin-left:auto; display:flex; gap:3px; }
+.palette-preview i { width:6px; height:6px; border-radius:50%; }
+.presentation-note { font-size:11px; line-height:1.65; color:var(--theme-muted); margin:14px 0 6px; }
+.presentation-close { min-height:44px; padding:6px 0; display:block; margin-left:auto; color:var(--theme-accent); background:none; cursor:pointer; font-size:11px; }
+.presentation-toggle:focus-visible,.presentation-close:focus-visible,.presentation-option:has(:focus-visible) { outline:1px solid var(--theme-accent); outline-offset:3px; }
+.journey-utilities .journey-audio [id] { padding:14px; background:var(--theme-surface); border:1px solid var(--theme-border); border-radius:4px; color:var(--theme-text); }
+/* Existing D7.1 behavior, now with distinct past/future hover fills. */
+.constellation-navigation .navigation-chapter.is-previous:is(:hover,:focus-visible) .circuit-node-ring { fill:var(--theme-accent); stroke:var(--theme-accent); }
+.constellation-navigation .navigation-chapter.is-future:is(:hover,:focus-visible) .circuit-node-ring { fill:#fff; stroke:#fff; }
+.constellation-navigation .navigation-chapter:is(.is-current,.is-previous):is(:hover,:focus-visible) .circuit-emblem text,.constellation-navigation .is-current .circuit-emblem text { fill:var(--theme-accent-ink,#100D19); }
+.constellation-navigation .navigation-chapter.is-future:is(:hover,:focus-visible) .circuit-emblem text { fill:#100D19; }
+.unity-brand-light { stop-color:var(--theme-logo-primary); }
+.unity-brand-accent { stop-color:var(--theme-logo-secondary); }
+:root ::selection,:root::selection { background:var(--theme-accent); color:var(--theme-accent-ink); }
+.story-shell .unity-star-card { background:var(--theme-surface); color:var(--theme-text); border-color:var(--theme-border); border-top-color:var(--theme-edge); box-shadow:0 14px 32px var(--theme-shadow); }
+.story-shell .unity-star-card h2 { color:var(--theme-text); }
+.story-shell .unity-star-card .unity-star-eyebrow,.unity-star-close:hover { color:var(--theme-accent); }
+.story-shell .unity-star-card .unity-star-footnote { color:var(--theme-muted); border-color:var(--theme-border); }
+.story-shell .unity-star-feature :focus-visible { outline-color:var(--theme-accent); }
+.story-shell .unity-star-label { background:var(--theme-track); color:var(--theme-text); }
+.story-shell .unity-star-aura { fill:var(--theme-glow); }
+.story-shell .unity-star-diagonals { fill:var(--theme-secondary); }
+.story-shell .unity-star-rays { fill:var(--theme-highlight); }
+.story-shell .unity-info-star stop:first-child { stop-color:var(--theme-highlight); }
+.story-shell .foundation-pillar { border-color:var(--theme-border); }
+.story-shell .foundation-pillar:last-child { border-color:var(--theme-border); }
+.story-shell .foundation-pillar h3 button:is(:hover,:focus-visible) .foundation-pillar-heading,.story-shell .foundation-pillar.is-open .foundation-pillar-heading { color:var(--theme-highlight); }
+.story-shell .foundation-pillar-number { color:var(--theme-secondary); }
+@media(max-width:700px) {
+  .journey-utilities { right:18px; bottom:9px; gap:6px; max-width:calc(100vw - 36px); }
+  .presentation-toggle { font-size:11px; gap:5px; }
+  .presentation-toggle small { font-size:8px; }
+  .presentation-toggle svg { width:15px; height:15px; }
+  .journey-watermark { bottom:56px; }
+}
+@media(prefers-reduced-motion:reduce) { .presentation-popup * { transition:none!important; } }
+
+.presentation-toggle,.presentation-option { font-family:var(--unity-interface-font); }

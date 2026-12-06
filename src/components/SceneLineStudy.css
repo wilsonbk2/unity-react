@@ -1,0 +1,22 @@
+.scene-line-study {
+  display: block;
+  width: 100%;
+  color: white;
+  overflow: visible;
+  pointer-events: none;
+}
+.scene-line-study path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.scene-line-study__outline { opacity: .57; stroke-width: 1; }
+.scene-line-study__threads { opacity: .43; stroke-width: .85; }
+.scene-line-study__wake path { stroke-width: .7; }
+.scene-line-study__nodes { fill: currentColor; opacity: .72; }
+.scene-line-study .scene-line-study__signal {
+  opacity: .68;
+  stroke-width: 1.35;
+  stroke-dasharray: 3 97;
+  animation: scene-line-transit 6.8s linear infinite;
+}
+@keyframes scene-line-transit { to { stroke-dashoffset: -100; } }
+@media (prefers-reduced-motion: reduce) {
+  .scene-line-study .scene-line-study__signal { animation: none; opacity: 0; }
+}

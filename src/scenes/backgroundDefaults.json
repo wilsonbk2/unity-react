@@ -1,0 +1,354 @@
+{
+  "format": "unity-background-presets",
+  "version": 2,
+  "settings": {
+    "unity-scene-gradients-v1": {
+      "assignments": {
+        "home": "violet-depth",
+        "chaos": "deep-ocean"
+      },
+      "overrides": {
+        "home": {
+          "top": "#040916",
+          "bottom": "#233C6E",
+          "angle": 90,
+          "intensity": 1.15
+        },
+        "chaos": {
+          "top": "#060A16",
+          "bottom": "#173A64",
+          "angle": 98,
+          "intensity": 1.18
+        }
+      }
+    },
+    "unity-particle-appearance-v1": {
+      "scenes": {
+        "home": {
+          "color": "#72C9F6",
+          "accentColor": "#A9A0FC",
+          "brightness": 1.23,
+          "glow": 1.27,
+          "pointSize": 2.3,
+          "opacity": 0.82,
+          "pointerStrength": 0.9,
+          "particleCount": 44000
+        },
+        "chaos": {
+          "color": "#49B9FF",
+          "accentColor": "#9B73FF",
+          "brightness": 1.42,
+          "glow": 1.55,
+          "pointSize": 4.6,
+          "opacity": 0.6,
+          "pointerStrength": 1.15,
+          "particleCount": 30000
+        },
+        "database": {
+          "color": "#448DA8",
+          "accentColor": "#A7C9E3",
+          "brightness": 1.08,
+          "glow": 0.8,
+          "pointSize": 2.1,
+          "opacity": 0.7,
+          "pointerStrength": 0.7,
+          "particleCount": 40000
+        },
+        "etl": {
+          "color": "#548DC7",
+          "accentColor": "#D4BF99",
+          "brightness": 1.08,
+          "glow": 0.8,
+          "pointSize": 2.1,
+          "opacity": 0.7,
+          "pointerStrength": 0.7,
+          "particleCount": 40000
+        },
+        "application": {
+          "color": "#589C95",
+          "accentColor": "#C9C7A3",
+          "brightness": 1.08,
+          "glow": 0.8,
+          "pointSize": 2.1,
+          "opacity": 0.7,
+          "pointerStrength": 0.7,
+          "particleCount": 40000
+        },
+        "evolution": {
+          "color": "#479E9E",
+          "accentColor": "#A2BCDE",
+          "brightness": 1.08,
+          "glow": 0.8,
+          "pointSize": 2.1,
+          "opacity": 0.7,
+          "pointerStrength": 0.7,
+          "particleCount": 40000
+        }
+      }
+    },
+    "unity-scene-spatial-v1": {
+      "scenes": {
+        "home": {
+          "particles": {
+            "positionY": 0,
+            "positionZ": 0,
+            "rotationX": 0,
+            "rotationY": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "scaleZ": 1,
+            "cameraDistance": 2.65,
+            "perspectiveStrength": 0,
+            "minZ": -0.85,
+            "maxZ": 1.15,
+            "positionX": 0,
+            "rotationZ": 0
+          },
+          "wave": {
+            "positionY": 0.1,
+            "positionZ": 0.04,
+            "rotationX": -28,
+            "rotationY": 12,
+            "rotationZ": -2,
+            "scaleX": 1.34,
+            "scaleY": 1.18,
+            "scaleZ": 1,
+            "cameraDistance": 2.9,
+            "perspectiveStrength": 0.3,
+            "minZ": -1.0,
+            "maxZ": 1.4
+          }
+        },
+        "chaos": {
+          "particles": {
+            "positionY": 0.02,
+            "positionZ": 0.08,
+            "rotationX": 8,
+            "rotationY": 24,
+            "rotationZ": 8,
+            "scaleX": 1.16,
+            "scaleY": 1.16,
+            "scaleZ": 1.28,
+            "cameraDistance": 2.75,
+            "perspectiveStrength": 0.34,
+            "minZ": -1.25,
+            "maxZ": 1.55
+          },
+          "wave": {
+            "positionX": 0,
+            "positionY": 0,
+            "positionZ": 0,
+            "rotationX": 0,
+            "rotationY": 0,
+            "rotationZ": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "scaleZ": 1,
+            "cameraDistance": 2.65,
+            "perspectiveStrength": 0,
+            "minZ": -0.85,
+            "maxZ": 1.15
+          }
+        },
+        "database": {
+          "particles": {
+            "positionX": 0,
+            "positionY": 0,
+            "positionZ": 0,
+            "rotationX": 0,
+            "rotationY": 0,
+            "rotationZ": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "scaleZ": 0.8,
+            "cameraDistance": 3.15,
+            "perspectiveStrength": 0,
+            "minZ": -0.85,
+            "maxZ": 1.15
+          },
+          "wave": {
+            "positionX": 0,
+            "positionY": 0,
+            "positionZ": -0.35,
+            "rotationX": 58,
+            "rotationY": -18,
+            "rotationZ": 12,
+            "scaleX": 0.92,
+            "scaleY": 0.68,
+            "scaleZ": 0.7,
+            "cameraDistance": 2.85,
+            "perspectiveStrength": 0,
+            "minZ": -0.85,
+            "maxZ": 1.15
+          }
+        },
+        "etl": {
+          "particles": {
+            "positionX": 0,
+            "positionY": 0,
+            "positionZ": 0,
+            "rotationX": 0,
+            "rotationY": 0,
+            "rotationZ": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "scaleZ": 0.8,
+            "cameraDistance": 3.15,
+            "perspectiveStrength": 0,
+            "minZ": -0.85,
+            "maxZ": 1.15
+          },
+          "wave": {
+            "positionX": 0,
+            "positionY": 0,
+            "positionZ": -0.22,
+            "rotationX": 12,
+            "rotationY": 15,
+            "rotationZ": -72,
+            "scaleX": 0.9,
+            "scaleY": 1.65,
+            "scaleZ": 0.9,
+            "cameraDistance": 2.85,
+            "perspectiveStrength": 0,
+            "minZ": -0.85,
+            "maxZ": 1.15
+          }
+        },
+        "application": {
+          "particles": {
+            "positionX": 0,
+            "positionY": 0,
+            "positionZ": 0,
+            "rotationX": 0,
+            "rotationY": 0,
+            "rotationZ": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "scaleZ": 0.8,
+            "cameraDistance": 3.15,
+            "perspectiveStrength": 0,
+            "minZ": -0.85,
+            "maxZ": 1.15
+          },
+          "wave": {
+            "positionX": 0,
+            "positionY": -0.55,
+            "positionZ": -0.25,
+            "rotationX": 62,
+            "rotationY": 4,
+            "rotationZ": -5,
+            "scaleX": 1.08,
+            "scaleY": 0.48,
+            "scaleZ": 0.85,
+            "cameraDistance": 2.85,
+            "perspectiveStrength": 0,
+            "minZ": -0.85,
+            "maxZ": 1.15
+          }
+        },
+        "evolution": {
+          "particles": {
+            "positionX": 0,
+            "positionY": 0,
+            "positionZ": 0,
+            "rotationX": 0,
+            "rotationY": 0,
+            "rotationZ": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "scaleZ": 0.8,
+            "cameraDistance": 3.15,
+            "perspectiveStrength": 0,
+            "minZ": -0.85,
+            "maxZ": 1.15
+          },
+          "wave": {
+            "positionX": 0,
+            "positionY": 0,
+            "positionZ": -0.24,
+            "rotationX": 28,
+            "rotationY": -12,
+            "rotationZ": 14,
+            "scaleX": 1.85,
+            "scaleY": 0.85,
+            "scaleZ": 0.8,
+            "cameraDistance": 2.85,
+            "perspectiveStrength": 0,
+            "minZ": -0.85,
+            "maxZ": 1.15
+          }
+        }
+      }
+    },
+    "unity-xmb-wave-appearance-v1": {
+      "scenes": {
+        "database": {
+          "color": "#55B3CA",
+          "brightness": 1.2,
+          "opacity": 0.16,
+          "highlights": 0.45,
+          "glow": 0.4
+        },
+        "etl": {
+          "color": "#63AAEF",
+          "brightness": 1.2,
+          "opacity": 0.24,
+          "highlights": 0.45,
+          "glow": 0.4
+        },
+        "application": {
+          "color": "#72A9A5",
+          "brightness": 1.2,
+          "opacity": 0.15,
+          "highlights": 0.45,
+          "glow": 0.4
+        },
+        "evolution": {
+          "color": "#72C7D2",
+          "brightness": 1.2,
+          "opacity": 0.27,
+          "highlights": 0.45,
+          "glow": 0.4
+        }
+      }
+    },
+    "unity-xmb-gradient-settings-v1": {
+      "assignments": {
+        "database": "xmb-classic",
+        "etl": "xmb-classic",
+        "application": "xmb-classic",
+        "evolution": "xmb-classic"
+      },
+      "overrides": {
+        "database": {
+          "colorR": 34,
+          "colorG": 88,
+          "colorB": 112,
+          "gradientTopMul": 0.065,
+          "gradientBotMul": 0.5
+        },
+        "etl": {
+          "colorR": 42,
+          "colorG": 72,
+          "colorB": 122,
+          "gradientTopMul": 0.065,
+          "gradientBotMul": 0.5
+        },
+        "application": {
+          "colorR": 46,
+          "colorG": 100,
+          "colorB": 94,
+          "gradientTopMul": 0.065,
+          "gradientBotMul": 0.5
+        },
+        "evolution": {
+          "colorR": 36,
+          "colorG": 108,
+          "colorB": 110,
+          "gradientTopMul": 0.065,
+          "gradientBotMul": 0.5
+        }
+      }
+    }
+  }
+}
