@@ -1,6 +1,7 @@
 import { useEffect,useRef,useState,useSyncExternalStore } from 'react';
 import { THEMES,getPresentation,subscribePresentation,setTheme,setQuality,qualityNotice } from '../presentation/preferences.js';
 import '../presentation/presentation.css';
+import JourneyMusic from './JourneyMusic.jsx';
 const titles={auto:'Auto',ultra:'Ultra',performance:'Performance'};
 export default function PresentationUtilities() {
   const state=useSyncExternalStore(subscribePresentation,getPresentation,getPresentation);
@@ -22,12 +23,7 @@ export default function PresentationUtilities() {
     <button type="button" className="presentation-toggle quality-toggle" aria-label={`Quality: ${titles[state.quality]}${state.quality==='auto'?' — '+titles[state.resolvedQuality]:''}`} aria-haspopup="dialog" aria-expanded={open==='quality'} aria-controls="presentation-quality" onClick={event=>toggle('quality',event)}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h3V11H5Zm6 0h3V7h-3Zm6 0h3V4h-3Z"/></svg><span>Quality<small aria-live="polite">{titles[state.quality]}{state.quality==='auto'?' · '+titles[state.resolvedQuality]:''}</small></span>
     </button>
-    <div className="journey-audio">
-      <button type="button" aria-label="Audio information" aria-expanded={open==='audio'} aria-controls="journey-audio-status" onClick={event=>toggle('audio',event)}>
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Zm13 0 4 4m0-4-4 4" /></svg><span>Sound</span><small>Soon</small>
-      </button>
-      <div id="journey-audio-status" hidden={open!=='audio'}>Audio is not implemented yet.</div>
-    </div>
+    <JourneyMusic open={open==='audio'} onToggle={event=>toggle('audio',event)} onClose={()=>close(true)} />
     {open==='theme'&&<div ref={panel} className="presentation-popup" id="presentation-theme" role="dialog" aria-labelledby="theme-heading">
       <h2 id="theme-heading">Color palette</h2><div role="radiogroup" aria-label="Curated themes">
         {THEMES.map(t=><label className="presentation-option" key={t.id}>

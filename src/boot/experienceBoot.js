@@ -31,8 +31,11 @@ function sync(){
   if(status)status.textContent=phase==='error'?failure:phase==='ready'?'Your experience is ready':phase==='restoring'?`Restoring ${initialChapter.title}`:phase==='entering'?'Entering Unity':`${labels[[...tasks].find(([,done])=>!done)?.[0]]||'Preparing Unity'} · ${complete} of ${tasks.size} checks`;
   const bar=document.getElementById('boot-progress');
   if(bar){bar.style.setProperty('--boot-complete',String(complete/tasks.size));bar.setAttribute('aria-valuenow',String(complete));}
-  const enter=document.getElementById('boot-enter');
-  if(enter){enter.hidden=phase!=='ready';enter.disabled=phase!=='ready';}
+  const entryOptions=document.getElementById('boot-entry-options');
+  if(entryOptions){
+    entryOptions.hidden=phase!=='ready';
+    for(const control of entryOptions.querySelectorAll('button,input'))control.disabled=phase!=='ready';
+  }
   const loading=document.getElementById('boot-loading');if(loading)loading.hidden=!['loading','error'].includes(phase);
   const retry=document.getElementById('boot-retry');if(retry)retry.hidden=phase!=='error';
   const fallback=document.getElementById('boot-fallback');if(fallback)fallback.hidden=phase!=='error'||!allowFallback||!tasks.get('logo');
@@ -83,7 +86,12 @@ export function advanceBoot(timestamp){
 export function initializeBoot(){
   if(initialized)return;initialized=true;window.__unityBootFail=bootFailure;
   savedScrollRestoration=history.scrollRestoration;history.scrollRestoration='manual';window.scrollTo(0,0);
-  document.getElementById('boot-enter')?.addEventListener('click',()=>{if(phase!=='ready')return;phase='entering';reveal=0;sync();});
+  document.getElementById('boot-enter')?.addEventListener('click',()=>{
+    if(phase!=='ready')return;
+    // Dispatch synchronously while the entrance click can still unlock playback.
+    if(document.getElementById('boot-music')?.checked)document.dispatchEvent(new Event('unity:entry-music'));
+    phase='entering';reveal=0;sync();
+  });
   document.getElementById('boot-retry')?.addEventListener('click',()=>location.reload());
   document.getElementById('boot-fallback')?.addEventListener('click',()=>{document.documentElement.dataset.unityGraphics='fallback';finish();});
   const quality=()=>{const p=getPresentation();const node=document.getElementById('boot-quality');if(node)node.textContent=`Graphics: ${p.quality==='auto'?'Auto → ':''}${p.resolvedQuality==='ultra'?'Ultra':'Performance'}. You can increase quality in the controls; performance may vary.`;};

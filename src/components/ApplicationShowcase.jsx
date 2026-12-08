@@ -3,6 +3,7 @@ import {useCallback,useLayoutEffect,useRef,useState,useSyncExternalStore} from '
 import {AnimatePresence,MotionConfig,motion} from 'motion/react';
 import {EditorialText,EditorialCTA} from './EditorialElements.jsx';
 import {APPLICATION_FEATURES,APPLICATION_FILM} from '../content/applicationFeatures.js';
+import UnityGuidedTour from './UnityGuidedTour.jsx';
 import './ApplicationShowcase.css';
 import './ChapterEntry.css';
 
@@ -156,12 +157,12 @@ export default function ApplicationShowcase({intro,onNavigate}){
    {revealed&&<>
    <div className="app-showcase-actions">
     <button ref={interfaceTrigger} className="app-showcase-card" onClick={e=>open('library',e)} aria-haspopup="dialog"><ActionSymbol kind="library"/><div><p className="app-technical-label">APPLICATION SHOWCASE</p><h3>Unity Interface</h3><p>Explore {APPLICATION_FEATURES.length} real application capabilities through the feature library.</p></div><i aria-hidden="true">↗</i></button>
-    <button className="app-showcase-card app-reserved-action" disabled aria-describedby="app-demo-status"><ActionSymbol kind="demo"/><div><p className="app-technical-label">GUIDED WALKTHROUGH</p><h3>Guided Demo</h3><p id="app-demo-status">Reserved for the actual walkthrough. Not connected in this delivery.</p><span className="app-reserved-tag">Reserved</span></div></button>
+    <button className="app-showcase-card" onClick={e=>open('guided',e)} aria-haspopup="dialog"><ActionSymbol kind="demo"/><div><p className="app-technical-label">GUIDED WALKTHROUGH</p><h3>Guided Demo</h3><p>Explore real Unity screens and follow District and Central Office workflows.</p></div><i aria-hidden="true">↗</i></button>
     <button className="app-showcase-card" onClick={()=>onNavigate(6)}><ActionSymbol kind="ecosystem"/><div><p className="app-technical-label">THE UNITY ECOSYSTEM</p><h3>Connected Capabilities</h3><p>Continue into the connected ecosystem of data, automation and reporting.</p></div><i aria-hidden="true">↗</i></button>
    </div>
    <div className="app-showcase-film"><p className="app-technical-label">EXPLORE THE APPLICATION</p><button className="app-film-action" onClick={e=>open('video',e)} aria-haspopup="dialog"><span className="app-film-play" aria-hidden="true">▷</span><span>Watch Unity in Action</span><i aria-hidden="true">↗</i></button><small>Cinematic film / Media pending</small></div>
    </>}
   </section>
-  {createPortal(<AnimatePresence onExitComplete={finishClose}>{mode==='library'?<FeatureLibrary key="library" onClose={close} reduced={reduced}/>:mode==='video'?<CinematicFilm key="video" onClose={close} reduced={reduced}/>:null}</AnimatePresence>,document.body)}
+  {createPortal(<AnimatePresence onExitComplete={finishClose}>{mode==='library'?<FeatureLibrary key="library" onClose={close} reduced={reduced}/>:mode==='video'?<CinematicFilm key="video" onClose={close} reduced={reduced}/>:mode==='guided'?<UnityGuidedTour key="guided" onClose={close} reduced={reduced}/>:null}</AnimatePresence>,document.body)}
  </MotionConfig>;
 }
